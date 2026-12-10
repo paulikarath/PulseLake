@@ -172,13 +172,6 @@ docs/                         architecture, data dictionary, performance log
 | MinIO image won't pull | MinIO stopped publishing free official images in October 2025; the Compose file uses Chainguard's free build. Any S3-compatible image works if you keep the env vars. |
 | Detector shows no alerts | Replay at least one full busy hour; thresholds in `pulselake/stream/rules.py` are tuned for real traffic, not the tiny fixture. |
 
-## What to measure for your resume
-
-Record these in `docs/performance.md` as you run the project; only use numbers you measured.
-Events processed, hours backfilled, raw vs Parquet size, median and p95 run time
-(`mart_pipeline_runs`), a query you sped up with `EXPLAIN ANALYZE`, quarantine rate, and
-alert precision from your labelled alerts.
-
 ## License
 
 MIT. See [LICENSE](LICENSE). GH Archive data is published by [gharchive.org](https://www.gharchive.org/); GitHub event content belongs to its authors.
