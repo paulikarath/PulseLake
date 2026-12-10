@@ -1,0 +1,8 @@
+# Streaming services and dashboard (see Dockerfile.app)
+confluent-kafka>=2.5
+pymongo>=4.8
+psycopg[binary]>=3.2
+boto3>=1.34
+requests>=2.31
+pandas>=2.2
+streamlit>=1.38

@@ -1,0 +1,8 @@
+# Keep Unix line endings for files that run inside Linux containers,
+# even when the repo is cloned or edited on Windows.
+* text=auto eol=lf
+*.sh text eol=lf
+Makefile text eol=lf
+Dockerfile* text eol=lf
+*.gz binary
+*.png binary

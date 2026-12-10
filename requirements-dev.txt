@@ -1,0 +1,6 @@
+# Local development and CI (no Docker needed for unit tests)
+-r requirements-app.txt
+pyspark==4.0.1
+pyarrow>=15
+pytest>=8
+ruff>=0.6

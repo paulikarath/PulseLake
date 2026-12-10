@@ -1,0 +1,27 @@
+# Pin the exact Airflow 3.x version you start with.
+ARG AIRFLOW_VERSION=3.4.0
+FROM apache/airflow:${AIRFLOW_VERSION}
+ARG AIRFLOW_VERSION
+
+USER root
+# Java is required by Spark. default-jre-headless is OpenJDK 17 on Debian bookworm.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends default-jre-headless procps \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+ENV JAVA_HOME=/usr/lib/jvm/default-java
+
+USER airflow
+COPY requirements-airflow.txt /tmp/requirements-airflow.txt
+# Installing apache-airflow alongside stops pip from silently changing Airflow's version.
+RUN pip install --no-cache-dir "apache-airflow==${AIRFLOW_VERSION}" -r /tmp/requirements-airflow.txt
+
+# Pre-download the S3A connector so the first DAG run doesn't wait on Maven.
+ENV SPARK_IVY_DIR=/home/airflow/.ivy2
+RUN python -c "from pyspark.sql import SparkSession; \
+SparkSession.builder.master('local[1]') \
+.config('spark.jars.packages','org.apache.hadoop:hadoop-aws:3.4.1') \
+.config('spark.jars.ivy','/home/airflow/.ivy2').getOrCreate().stop()"
+# Let any AIRFLOW_UID use the cached JARs
+USER root
+RUN chmod -R a+rwX /home/airflow/.ivy2
+USER airflow
